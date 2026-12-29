@@ -39,7 +39,7 @@ body {
     height: 100%;
     pointer-events: none;
     z-index: 5;
-    opacity: .35;
+    opacity: .65;
 }
 
 .background-glow {
@@ -302,15 +302,10 @@ footer span {
     }
 
     .nav-links { gap: 15px; }
-
     .nav-links a { font-size: 11px; }
-
     .hero { padding-top: 100px; }
-
     h1 { letter-spacing: 3px; }
-
     .loader-card { padding: 23px; }
-
     .loader-title { font-size: 19px; }
 
     .loader-footer {
@@ -440,7 +435,7 @@ copyButton.addEventListener("click", async () => {
     }
 });
 
-/* Subtle snowfall */
+/* VALKYRIE — Smooth snowfall */
 
 (() => {
     const canvas = document.getElementById("snow-canvas");
@@ -451,7 +446,7 @@ copyButton.addEventListener("click", async () => {
     let lastTime = 0;
     let windTime = 0;
 
-    const COUNT = window.innerWidth < 650 ? 9 : 15;
+    const COUNT = window.innerWidth < 650 ? 24 : 42;
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     function random(min, max) {
@@ -476,12 +471,12 @@ copyButton.addEventListener("click", async () => {
             flakes.push({
                 x: random(0, width),
                 y: random(0, height),
-                radius: random(0.65, 1.15),
-                speed: random(0.12, 0.3),
-                drift: random(-0.06, 0.06),
-                opacity: random(0.12, 0.28),
+                radius: random(0.8, 2),
+                speed: random(0.2, 0.48),
+                drift: random(-0.1, 0.1),
+                opacity: random(0.2, 0.48),
                 phase: random(0, Math.PI * 2),
-                sway: random(0.04, 0.12)
+                sway: random(0.08, 0.2)
             });
         }
     }
@@ -490,13 +485,14 @@ copyButton.addEventListener("click", async () => {
         const delta = Math.min((time - lastTime) / 16.67 || 1, 2);
         lastTime = time;
 
-        windTime += 0.0007 * delta;
+        windTime += 0.001 * delta;
+
         ctx.clearRect(0, 0, width, height);
 
-        const wind = Math.sin(windTime) * 0.08;
+        const wind = Math.sin(windTime) * 0.12;
 
         for (const flake of flakes) {
-            flake.phase += 0.003 * delta;
+            flake.phase += 0.004 * delta;
 
             flake.x += (
                 wind +
