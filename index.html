@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +37,17 @@ body {
     color:var(--white);
     font-family:'DM Sans',sans-serif;
     min-height:100vh;
+}
+
+/* SNOW BACKGROUND */
+#snow-canvas {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:5;
+    opacity:.75;
 }
 
 nav {
@@ -430,11 +442,17 @@ footer strong {
         animation:none!important;
         scroll-behavior:auto!important;
     }
+
+    #snow-canvas {
+        display:none;
+    }
 }
 </style>
 </head>
 
 <body>
+
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 
 <nav>
     <a href="#home" class="logo">
@@ -518,6 +536,131 @@ footer strong {
     <strong>VALKYRIE</strong>
     <span>© 2026 VALKYRIE. All rights reserved.</span>
 </footer>
+
+<script>
+(() => {
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let lastTime = 0;
+    let windTime = 0;
+
+    const isMobile = window.innerWidth < 650;
+    const snowCount = isMobile ? 75 : 165;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        createFlakes();
+    }
+
+    function createFlakes() {
+        flakes = [];
+
+        for (let i = 0; i < snowCount; i++) {
+            const depth = Math.random();
+
+            flakes.push({
+                x: random(0, width),
+                y: random(0, height),
+                radius: 0.7 + depth * 2.2,
+                speed: 0.35 + depth * 1.25,
+                drift: random(-0.35, 0.35),
+                opacity: 0.22 + depth * 0.58,
+                phase: random(0, Math.PI * 2),
+                sway: random(0.15, 0.65),
+                blur: depth > 0.78 ? 0.7 : 0
+            });
+        }
+    }
+
+    function drawSnow(time) {
+        const delta = Math.min((time - lastTime) / 16.67 || 1, 2);
+        lastTime = time;
+
+        windTime += 0.004 * delta;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const wind = Math.sin(windTime) * 0.55
+                   + Math.sin(windTime * 0.43) * 0.25;
+
+        for (const flake of flakes) {
+            flake.phase += 0.012 * delta;
+
+            const horizontalMovement =
+                wind * 0.55 +
+                Math.sin(flake.phase) * flake.sway +
+                flake.drift;
+
+            flake.x += horizontalMovement * delta;
+            flake.y += flake.speed * delta;
+
+            if (flake.y > height + 8) {
+                flake.y = -8;
+                flake.x = random(0, width);
+            }
+
+            if (flake.x > width + 10) {
+                flake.x = -10;
+            } else if (flake.x < -10) {
+                flake.x = width + 10;
+            }
+
+            ctx.beginPath();
+            ctx.arc(
+                flake.x,
+                flake.y,
+                flake.radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+
+            if (flake.blur > 0) {
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = "rgba(255,255,255,0.35)";
+            } else {
+                ctx.shadowBlur = 0;
+            }
+
+            ctx.fill();
+        }
+
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", resizeCanvas, {
+        passive: true
+    });
+
+    resizeCanvas();
+    requestAnimationFrame(drawSnow);
+})();
+</script>
 
 </body>
 </html>
