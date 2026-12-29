@@ -1,29 +1,33 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
-<title>Valkyrie | Script Hub</title>
+<meta name="theme-color" content="#080808">
+<title>VALKYRIE | Script Hub</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    --bg: #08090d;
-    --panel: #101117;
-    --border: #20212b;
-    --purple: #9471ff;
-    --text: #f4f2ff;
-    --muted: #898998;
+    --bg: #080808;
+    --panel: #111111;
+    --border: #292020;
+    --red: #ff2525;
+    --red-dark: #a90000;
+    --text: #ffffff;
+    --muted: #929292;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -34,13 +38,13 @@ body {
 }
 
 nav {
-    height: 75px;
+    height: 76px;
     padding: 0 9%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
-    background: rgba(8,9,13,.9);
+    background: rgba(8,8,8,.95);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -48,191 +52,245 @@ nav {
 }
 
 .logo {
-    font-size: 23px;
+    font-size: 25px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-shadow: 0 0 20px rgba(255,0,0,.25);
 }
 
 .logo span {
-    color: var(--purple);
+    color: var(--red);
 }
 
 nav a {
-    color: var(--muted);
+    color: #aaa;
     text-decoration: none;
     margin-left: 28px;
     font-size: 13px;
+    font-weight: 600;
     transition: .2s;
 }
 
 nav a:hover {
-    color: white;
+    color: var(--red);
 }
 
 .hero {
     text-align: center;
-    padding: 115px 20px 85px;
+    padding: 125px 20px 105px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 300px;
+    background: rgba(255,0,0,.08);
+    filter: blur(120px);
+    border-radius: 50%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
 }
 
 .tag {
     display: inline-block;
-    border: 1px solid #49377d;
-    background: #171126;
-    color: #b7a3ff;
+    border: 1px solid #682020;
+    background: #1b0909;
+    color: #ff5555;
     border-radius: 30px;
-    padding: 8px 15px;
+    padding: 9px 17px;
     font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-weight: 700;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 8vw, 82px);
+    font-size: clamp(48px, 9vw, 90px);
     font-weight: 900;
-    letter-spacing: -4px;
-    line-height: 1.1;
+    letter-spacing: -5px;
+    line-height: 1.08;
 }
 
 .hero h1 span {
-    color: var(--purple);
+    color: var(--red);
+    text-shadow: 0 0 35px rgba(255,0,0,.3);
 }
 
 .hero p {
     color: var(--muted);
     font-size: 15px;
-    margin-top: 20px;
-    line-height: 1.8;
+    margin-top: 23px;
+    line-height: 1.9;
 }
 
 .button {
     display: inline-block;
-    margin-top: 32px;
-    background: var(--purple);
+    margin-top: 35px;
+    background: var(--red);
     color: white;
-    padding: 14px 25px;
-    border-radius: 8px;
+    padding: 15px 28px;
+    border-radius: 7px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
-    transition: .2s;
+    transition: .25s;
+    box-shadow: 0 0 25px rgba(255,0,0,.15);
 }
 
 .button:hover {
-    transform: translateY(-3px);
-    background: #a68aff;
+    transform: translateY(-4px);
+    background: #ff4444;
+    box-shadow: 0 0 30px rgba(255,0,0,.3);
 }
 
 .scripts {
     max-width: 1050px;
     margin: auto;
-    padding: 35px 25px 100px;
+    padding: 40px 25px 110px;
 }
 
 .section-title {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
 }
 
 .section-title h2 {
-    font-size: 27px;
-    font-weight: 800;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.section-title h2 span {
+    color: var(--red);
 }
 
 .section-title p {
     color: var(--muted);
     font-size: 13px;
-    margin-top: 9px;
+    margin-top: 10px;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 20px;
+    gap: 22px;
 }
 
 .card {
-    background: var(--panel);
+    background: linear-gradient(145deg, #151515, #0d0d0d);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 28px;
+    border-radius: 12px;
+    padding: 30px;
     transition: .25s;
 }
 
 .card:hover {
-    border-color: #7657c7;
-    transform: translateY(-5px);
+    border-color: var(--red-dark);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 35px rgba(255,0,0,.08);
 }
 
 .card-icon {
-    width: 48px;
-    height: 48px;
+    width: 49px;
+    height: 49px;
     display: grid;
     place-items: center;
-    border-radius: 11px;
-    background: #211a35;
-    color: #b9a5ff;
-    font-size: 23px;
-    margin-bottom: 23px;
+    border-radius: 10px;
+    background: #260d0d;
+    border: 1px solid #481414;
+    color: var(--red);
+    font-size: 24px;
+    margin-bottom: 25px;
 }
 
 .card h3 {
-    font-size: 19px;
-    margin-bottom: 10px;
+    font-size: 20px;
+    margin-bottom: 12px;
 }
 
 .card p {
     font-size: 13px;
     color: var(--muted);
-    line-height: 1.7;
-    min-height: 44px;
+    line-height: 1.8;
+    min-height: 48px;
 }
 
 .card-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 25px;
+    margin-top: 27px;
     padding-top: 20px;
     border-top: 1px solid var(--border);
 }
 
 .status {
-    color: #9c83ff;
+    color: #ff4545;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .select {
     color: white;
-    background: #28213b;
-    border: 1px solid #514078;
+    background: #290d0d;
+    border: 1px solid #702020;
     border-radius: 6px;
-    padding: 9px 14px;
-    text-decoration: none;
+    padding: 10px 15px;
     font-size: 11px;
+    font-weight: 700;
     cursor: pointer;
+    transition: .2s;
 }
 
 .select:hover {
-    background: #493477;
+    background: var(--red);
+    border-color: var(--red);
 }
 
 footer {
     border-top: 1px solid var(--border);
-    padding: 30px 20px;
+    padding: 35px 20px;
     text-align: center;
-    color: #686878;
-    font-size: 11px;
+    color: #777;
+    font-size: 12px;
 }
 
 footer span {
-    color: var(--purple);
+    color: var(--red);
+    font-weight: 800;
 }
 
 @media(max-width:600px) {
-    nav { padding: 0 5%; }
-    nav a { margin-left: 12px; font-size: 11px; }
-    .hero { padding-top: 85px; }
-    .hero h1 { letter-spacing: -2px; }
+    nav {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 90px 15px 75px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
 }
 </style>
 </head>
@@ -240,27 +298,36 @@ footer span {
 <body>
 
 <nav>
-    <div class="logo">V<span>A</span>LKYRIE</div>
+    <div class="logo">VALKYRIE</div>
     <div>
         <a href="#home">Home</a>
         <a href="#scripts">Scripts</a>
-        <a href="https://discord.com/" target="_blank">Discord</a>
+        <a href="https://discord.com/" target="_blank" rel="noopener">Discord</a>
     </div>
 </nav>
 
 <section class="hero" id="home">
-    <div class="tag">✦ VALKYRIE SCRIPT HUB</div>
-    <h1>Beyond The<br><span>Limits.</span></h1>
-    <p>
-        Explore the Valkyrie script collection.<br>
-        One platform. Multiple experiences.
-    </p>
-    <a href="#scripts" class="button">Explore Scripts ↗</a>
+    <div class="hero-content">
+        <div class="tag">✦ VALKYRIE SCRIPT HUB</div>
+
+        <h1>
+            BEYOND THE<br>
+            <span>LIMITS.</span>
+        </h1>
+
+        <p>
+            Explore the Valkyrie script collection.<br>
+            One platform. Multiple experiences.
+        </p>
+
+        <a href="#scripts" class="button">EXPLORE SCRIPTS ↗</a>
+    </div>
 </section>
 
 <section class="scripts" id="scripts">
+
     <div class="section-title">
-        <h2>Our Scripts</h2>
+        <h2>Our <span>Scripts</span></h2>
         <p>Choose your preferred experience.</p>
     </div>
 
@@ -268,21 +335,37 @@ footer span {
 
         <div class="card">
             <div class="card-icon">◈</div>
+
             <h3>Universal</h3>
-            <p>Universal script collection with features designed for supported Roblox experiences.</p>
+
+            <p>
+                Universal script collection with features
+                designed for supported Roblox experiences.
+            </p>
+
             <div class="card-bottom">
-                <span class="status">● Available</span>
-                <button class="select" onclick="selectScript('Universal')">Explore ↗</button>
+                <span class="status">● AVAILABLE</span>
+                <button class="select" onclick="selectScript('Universal')">
+                    EXPLORE ↗
+                </button>
             </div>
         </div>
 
         <div class="card">
             <div class="card-icon">⬡</div>
+
             <h3>Prison Life</h3>
-            <p>Dedicated script experience for Roblox Prison Life.</p>
+
+            <p>
+                Dedicated script experience for
+                Roblox Prison Life.
+            </p>
+
             <div class="card-bottom">
-                <span class="status">● Available</span>
-                <button class="select" onclick="selectScript('Prison Life')">Explore ↗</button>
+                <span class="status">● AVAILABLE</span>
+                <button class="select" onclick="selectScript('Prison Life')">
+                    EXPLORE ↗
+                </button>
             </div>
         </div>
 
@@ -290,12 +373,12 @@ footer span {
 </section>
 
 <footer>
-    © 2026 <span>Valkyrie</span>. All rights reserved.
+    © 2026 <span>VALKYRIE</span>. All rights reserved.
 </footer>
 
 <script>
 function selectScript(name) {
-    alert(name + " selected. Script information coming soon.");
+    alert(name + " selected. More information coming soon.");
 }
 </script>
 
