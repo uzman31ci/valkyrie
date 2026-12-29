@@ -1,32 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#000000">
 <title>VALKYRIE — Script Hub</title>
+
+<link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/uzman31ci/valkyrie/main/valkyrie.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg:#090909;
-    --surface:#111;
+    --bg:#000;
+    --surface:#080808;
     --border:#252525;
     --red:#e52b35;
     --white:#f5f5f5;
     --muted:#858585;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
 body {
     background:var(--bg);
     color:var(--white);
     font-family:'DM Sans',sans-serif;
     min-height:100vh;
 }
+
 nav {
     height:76px;
     padding:0 8%;
@@ -36,18 +47,36 @@ nav {
     position:sticky;
     top:0;
     z-index:10;
-    background:rgba(9,9,9,.94);
+    background:rgba(0,0,0,.94);
     border-bottom:1px solid #222;
     backdrop-filter:blur(15px);
 }
+
 .logo {
+    display:flex;
+    align-items:center;
+    gap:11px;
     font-family:'Space Grotesk',sans-serif;
     font-size:23px;
     font-weight:700;
     letter-spacing:3px;
     color:#ff414b;
+    text-decoration:none;
 }
-.nav-links { display:flex; gap:30px; align-items:center; }
+
+.logo img {
+    width:42px;
+    height:42px;
+    object-fit:contain;
+    display:block;
+}
+
+.nav-links {
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
 .nav-links a {
     color:#999;
     font-size:13px;
@@ -55,7 +84,10 @@ nav {
     text-decoration:none;
     transition:.2s;
 }
-.nav-links a:hover { color:white; }
+
+.nav-links a:hover {
+    color:white;
+}
 
 .hero {
     min-height:570px;
@@ -67,6 +99,7 @@ nav {
     position:relative;
     overflow:hidden;
 }
+
 .hero::before {
     content:"";
     position:absolute;
@@ -77,7 +110,11 @@ nav {
     left:50%;
     transform:translateX(-50%);
 }
-.hero-content { position:relative; }
+
+.hero-content {
+    position:relative;
+}
+
 .eyebrow {
     color:#aaa;
     font-size:11px;
@@ -85,6 +122,7 @@ nav {
     font-weight:700;
     margin-bottom:30px;
 }
+
 .hero h1 {
     font-family:'Space Grotesk',sans-serif;
     font-size:clamp(60px,11vw,110px);
@@ -92,6 +130,7 @@ nav {
     letter-spacing:-6px;
     animation:float 6s ease-in-out infinite;
 }
+
 .hero h1 span {
     display:inline-block;
     background:linear-gradient(110deg,#c91d29,#ff414b,#fff,#ff414b,#c91d29);
@@ -103,6 +142,7 @@ nav {
     -webkit-text-fill-color:transparent;
     animation:shine 5s ease-in-out infinite;
 }
+
 .hero p {
     color:var(--muted);
     font-size:14px;
@@ -110,6 +150,7 @@ nav {
     margin:25px auto 0;
     max-width:470px;
 }
+
 .primary-button {
     display:inline-block;
     margin-top:35px;
@@ -122,18 +163,22 @@ nav {
     text-decoration:none;
     transition:.2s;
 }
+
 .primary-button:hover {
     background:#ff414b;
     transform:translateY(-3px);
 }
+
 .container {
     width:min(950px,86%);
     margin:auto;
 }
+
 .scripts {
     padding:75px 0 110px;
     border-top:1px solid #202020;
 }
+
 .section-label {
     color:#ff414b;
     font-size:10px;
@@ -141,38 +186,48 @@ nav {
     font-weight:800;
     margin-bottom:12px;
 }
+
 .section-heading {
     display:flex;
     justify-content:space-between;
     align-items:end;
     margin-bottom:30px;
 }
+
 .section-heading h2 {
     font-family:'Space Grotesk',sans-serif;
     font-size:32px;
 }
-.section-heading h2 span { color:#ff414b; }
+
+.section-heading h2 span {
+    color:#ff414b;
+}
+
 .section-heading p {
     color:#858585;
     font-size:13px;
     margin-top:8px;
 }
+
 .loader-card {
-    background:linear-gradient(145deg,#151515,#0e0e0e);
+    background:linear-gradient(145deg,#101010,#080808);
     border:1px solid #292929;
     border-radius:9px;
     padding:32px;
     transition:.25s;
 }
+
 .loader-card:hover {
     border-color:#69252a;
     transform:translateY(-4px);
 }
+
 .card-top {
     display:flex;
     justify-content:space-between;
     align-items:center;
 }
+
 .card-icon {
     width:46px;
     height:46px;
@@ -186,24 +241,31 @@ nav {
     font-size:20px;
     font-weight:700;
 }
+
 .status {
     color:#aaa;
     font-size:10px;
     font-weight:800;
     letter-spacing:1px;
 }
-.status span { color:#ff414b; }
+
+.status span {
+    color:#ff414b;
+}
+
 .loader-card h3 {
     font-family:'Space Grotesk',sans-serif;
     font-size:24px;
     margin-top:30px;
 }
+
 .loader-card p {
     color:#858585;
     font-size:13px;
     margin-top:10px;
     line-height:1.8;
 }
+
 .code-box {
     margin-top:25px;
     background:#090909;
@@ -212,12 +274,14 @@ nav {
     padding:17px;
     overflow-x:auto;
 }
+
 .code-box code {
     color:#e7a0a4;
     font-family:Consolas,monospace;
     font-size:12px;
     white-space:nowrap;
 }
+
 .card-footer {
     display:flex;
     justify-content:space-between;
@@ -227,12 +291,14 @@ nav {
     padding-top:20px;
     border-top:1px solid #242424;
 }
+
 .card-type {
     color:#777;
     font-size:10px;
     font-weight:700;
     letter-spacing:1px;
 }
+
 .copy-button {
     background:#e52b35;
     color:white;
@@ -244,20 +310,27 @@ nav {
     cursor:pointer;
     transition:.2s;
 }
+
 .copy-button:hover {
     background:#ff414b;
 }
+
 .about {
-    background:#0d0d0d;
+    background:#080808;
     border-top:1px solid #222;
     border-bottom:1px solid #222;
     padding:65px 0;
 }
+
 .about h2 {
     font-family:'Space Grotesk',sans-serif;
     font-size:28px;
 }
-.about h2 span { color:#ff414b; }
+
+.about h2 span {
+    color:#ff414b;
+}
+
 .about p {
     color:#858585;
     font-size:13px;
@@ -265,6 +338,7 @@ nav {
     margin-top:13px;
     max-width:570px;
 }
+
 footer {
     padding:30px 8%;
     display:flex;
@@ -273,32 +347,86 @@ footer {
     color:#686868;
     font-size:11px;
 }
+
 footer strong {
     color:#ff414b;
     letter-spacing:2px;
 }
+
 @keyframes shine {
-    0%,15% { background-position:100% 50%; }
-    65%,100% { background-position:0% 50%; }
+    0%,15% {
+        background-position:100% 50%;
+    }
+    65%,100% {
+        background-position:0% 50%;
+    }
 }
+
 @keyframes float {
-    0%,100% { transform:translateY(0); }
-    50% { transform:translateY(-7px); }
+    0%,100% {
+        transform:translateY(0);
+    }
+    50% {
+        transform:translateY(-7px);
+    }
 }
+
 @media(max-width:650px) {
-    nav { padding:0 5%; height:68px; }
-    .logo { font-size:19px; }
-    .nav-links { gap:14px; }
-    .nav-links a { font-size:11px; }
-    .hero { min-height:490px; }
-    .hero h1 { letter-spacing:-3px; }
-    .container { width:90%; }
-    .section-heading { align-items:start; flex-direction:column; gap:15px; }
-    .loader-card { padding:22px; }
-    footer { flex-direction:column; gap:13px; }
+    nav {
+        padding:0 5%;
+        height:68px;
+    }
+
+    .logo {
+        font-size:19px;
+        gap:8px;
+    }
+
+    .logo img {
+        width:36px;
+        height:36px;
+    }
+
+    .nav-links {
+        gap:14px;
+    }
+
+    .nav-links a {
+        font-size:11px;
+    }
+
+    .hero {
+        min-height:490px;
+    }
+
+    .hero h1 {
+        letter-spacing:-3px;
+    }
+
+    .container {
+        width:90%;
+    }
+
+    .section-heading {
+        align-items:start;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .loader-card {
+        padding:22px;
+    }
+
+    footer {
+        flex-direction:column;
+        gap:13px;
+    }
 }
+
 @media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
+    *,
+    *::before,
+    *::after {
         animation:none!important;
         scroll-behavior:auto!important;
     }
@@ -309,7 +437,11 @@ footer strong {
 <body>
 
 <nav>
-    <a href="#home" class="logo">VALKYRIE</a>
+    <a href="#home" class="logo">
+        <img src="https://raw.githubusercontent.com/uzman31ci/valkyrie/main/valkyrie.webp" alt="Valkyrie logo">
+        VALKYRIE
+    </a>
+
     <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#scripts">Scripts</a>
@@ -320,11 +452,14 @@ footer strong {
 <section class="hero" id="home">
     <div class="hero-content">
         <div class="eyebrow">INDEPENDENT SCRIPT HUB</div>
+
         <h1><span>VALKYRIE</span></h1>
+
         <p>
             A collection of scripts built with simplicity in mind.
             One platform. One main loader.
         </p>
+
         <a href="#scripts" class="primary-button">EXPLORE LOADER ↗</a>
     </div>
 </section>
@@ -354,14 +489,12 @@ footer strong {
             </p>
 
             <div class="code-box">
-                <code id="loaderCode">loadstring(game:HttpGet("https://baconguard.com/raw/valkyrie"))()</code>
+                <code>Main loader information</code>
             </div>
 
             <div class="card-footer">
-                <span class="card-type">UNIFIED SCRIPT LOADER</span>
-                <button class="copy-button" id="copyButton" onclick="copyLoader()">
-                    COPY LOADER ↗
-                </button>
+                <span class="card-type">VALKYRIE PROJECT</span>
+                <span class="status">AVAILABLE</span>
             </div>
         </div>
 
@@ -372,9 +505,10 @@ footer strong {
     <div class="container">
         <div class="section-label">ABOUT VALKYRIE</div>
         <h2>Built with <span>purpose.</span></h2>
+
         <p>
             VALKYRIE is an independent project focused on bringing
-            its script collection together through a clean,
+            its collection together through a clean,
             straightforward platform.
         </p>
     </div>
@@ -384,30 +518,6 @@ footer strong {
     <strong>VALKYRIE</strong>
     <span>© 2026 VALKYRIE. All rights reserved.</span>
 </footer>
-
-<script>
-async function copyLoader() {
-    const code = document.getElementById("loaderCode").textContent;
-    const button = document.getElementById("copyButton");
-
-    try {
-        await navigator.clipboard.writeText(code);
-        button.textContent = "COPIED ✓";
-    } catch (error) {
-        const area = document.createElement("textarea");
-        area.value = code;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand("copy");
-        area.remove();
-        button.textContent = "COPIED ✓";
-    }
-
-    setTimeout(() => {
-        button.textContent = "COPY LOADER ↗";
-    }, 2000);
-}
-</script>
 
 </body>
 </html>
