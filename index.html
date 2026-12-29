@@ -13,8 +13,6 @@
 <style>
 :root {
     --bg:#000;
-    --surface:#080808;
-    --border:#252525;
     --red:#e52b35;
     --white:#f5f5f5;
     --muted:#858585;
@@ -43,8 +41,8 @@ body {
     width:100%;
     height:100%;
     pointer-events:none;
-    z-index:5;
-    opacity:.75;
+    z-index:20;
+    opacity:.55;
 }
 
 nav {
@@ -137,7 +135,6 @@ nav {
     background:linear-gradient(110deg,#c91d29,#ff414b,#fff,#ff414b,#c91d29);
     background-size:250% 100%;
     background-position:100% 50%;
-    color:#ff414b;
     -webkit-background-clip:text;
     background-clip:text;
     -webkit-text-fill-color:transparent;
@@ -339,21 +336,13 @@ footer strong {
 }
 
 @keyframes shine {
-    0%,15% {
-        background-position:100% 50%;
-    }
-    65%,100% {
-        background-position:0% 50%;
-    }
+    0%,15% { background-position:100% 50%; }
+    65%,100% { background-position:0% 50%; }
 }
 
 @keyframes float {
-    0%,100% {
-        transform:translateY(0);
-    }
-    50% {
-        transform:translateY(-7px);
-    }
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-7px); }
 }
 
 @media(max-width:650px) {
@@ -401,25 +390,12 @@ footer strong {
         gap:13px;
     }
 }
-
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *::before,
-    *::after {
-        animation:none!important;
-        scroll-behavior:auto!important;
-    }
-
-    #snow-canvas {
-        display:none;
-    }
-}
 </style>
 </head>
 
 <body>
 
-<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<canvas id="snow-canvas"></canvas>
 
 <nav>
     <a href="#home" class="logo">VALKYRIE</a>
@@ -434,7 +410,6 @@ footer strong {
 <section class="hero" id="home">
     <div class="hero-content">
         <div class="eyebrow">INDEPENDENT SCRIPT HUB</div>
-
         <h1><span>VALKYRIE</span></h1>
 
         <p>
@@ -448,7 +423,6 @@ footer strong {
 
 <section class="scripts" id="scripts">
     <div class="container">
-
         <div class="section-heading">
             <div>
                 <div class="section-label">THE COLLECTION</div>
@@ -479,7 +453,6 @@ footer strong {
                 <span class="status">AVAILABLE</span>
             </div>
         </div>
-
     </div>
 </section>
 
@@ -506,116 +479,100 @@ footer strong {
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
 
-    if (!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    let width = 0;
-    let height = 0;
+    let width, height;
     let flakes = [];
     let lastTime = 0;
     let windTime = 0;
 
-    const snowCount = window.innerWidth < 650 ? 75 : 165;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const COUNT = window.innerWidth < 650 ? 18 : 32;
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
     function random(min, max) {
         return Math.random() * (max - min) + min;
     }
 
-    function resizeCanvas() {
+    function resize() {
         width = window.innerWidth;
         height = window.innerHeight;
 
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
+        canvas.width = width * DPR;
+        canvas.height = height * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        createFlakes();
+        createSnow();
     }
 
-    function createFlakes() {
+    function createSnow() {
         flakes = [];
 
-        for (let i = 0; i < snowCount; i++) {
+        for (let i = 0; i < COUNT; i++) {
             const depth = Math.random();
 
             flakes.push({
                 x: random(0, width),
                 y: random(0, height),
-                radius: 0.7 + depth * 2.2,
-                speed: 0.35 + depth * 1.25,
-                drift: random(-0.35, 0.35),
-                opacity: 0.22 + depth * 0.58,
+                radius: random(0.7, 1.5),
+                speed: random(0.22, 0.65),
+                drift: random(-0.15, 0.15),
+                opacity: random(0.15, 0.42),
                 phase: random(0, Math.PI * 2),
-                sway: random(0.15, 0.65),
-                blur: depth > 0.78 ? 0.7 : 0
+                sway: random(0.1, 0.35),
+                depth
             });
         }
     }
 
-    function drawSnow(time) {
+    function animate(time) {
         const delta = Math.min((time - lastTime) / 16.67 || 1, 2);
         lastTime = time;
 
-        windTime += 0.004 * delta;
+        windTime += 0.0015 * delta;
 
         ctx.clearRect(0, 0, width, height);
 
-        const wind = Math.sin(windTime) * 0.55
-                   + Math.sin(windTime * 0.43) * 0.25;
+        const wind = Math.sin(windTime) * 0.25;
 
         for (const flake of flakes) {
-            flake.phase += 0.012 * delta;
+            flake.phase += 0.006 * delta;
 
             flake.x += (
-                wind * 0.55 +
+                wind +
                 Math.sin(flake.phase) * flake.sway +
                 flake.drift
             ) * delta;
 
             flake.y += flake.speed * delta;
 
-            if (flake.y > height + 8) {
-                flake.y = -8;
+            if (flake.y > height + 5) {
+                flake.y = -5;
                 flake.x = random(0, width);
             }
 
-            if (flake.x > width + 10) {
-                flake.x = -10;
-            } else if (flake.x < -10) {
-                flake.x = width + 10;
-            }
+            if (flake.x > width + 5) flake.x = -5;
+            if (flake.x < -5) flake.x = width + 5;
 
             ctx.beginPath();
-            ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+            ctx.arc(
+                flake.x,
+                flake.y,
+                flake.radius,
+                0,
+                Math.PI * 2
+            );
 
-            ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
-
-            if (flake.blur > 0) {
-                ctx.shadowBlur = 5;
-                ctx.shadowColor = "rgba(255,255,255,0.35)";
-            } else {
-                ctx.shadowBlur = 0;
-            }
-
+            ctx.fillStyle = `rgba(235,240,255,${flake.opacity})`;
             ctx.fill();
         }
 
-        ctx.shadowBlur = 0;
-        requestAnimationFrame(drawSnow);
+        requestAnimationFrame(animate);
     }
 
-    window.addEventListener("resize", resizeCanvas, {
-        passive: true
+    window.addEventListener("resize", resize, {
+        passive:true
     });
 
-    resizeCanvas();
-    requestAnimationFrame(drawSnow);
+    resize();
+    requestAnimationFrame(animate);
 })();
 </script>
 
