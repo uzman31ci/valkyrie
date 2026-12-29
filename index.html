@@ -1,1 +1,303 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>Valkyrie | Script Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #08090d;
+    --panel: #101117;
+    --border: #20212b;
+    --purple: #9471ff;
+    --text: #f4f2ff;
+    --muted: #898998;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+nav {
+    height: 75px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,9,13,.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 115px 20px 85px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid #49377d;
+    background: #171126;
+    color: #b7a3ff;
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 82px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 32px;
+    background: var(--purple);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    background: #a68aff;
+}
+
+.scripts {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 25px 100px;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 28px;
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: #7657c7;
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #211a35;
+    color: #b9a5ff;
+    font-size: 23px;
+    margin-bottom: 23px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 44px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.status {
+    color: #9c83ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.select {
+    color: white;
+    background: #28213b;
+    border: 1px solid #514078;
+    border-radius: 6px;
+    padding: 9px 14px;
+    text-decoration: none;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.select:hover {
+    background: #493477;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 20px;
+    text-align: center;
+    color: #686878;
+    font-size: 11px;
+}
+
+footer span {
+    color: var(--purple);
+}
+
+@media(max-width:600px) {
+    nav { padding: 0 5%; }
+    nav a { margin-left: 12px; font-size: 11px; }
+    .hero { padding-top: 85px; }
+    .hero h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">V<span>A</span>LKYRIE</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#scripts">Scripts</a>
+        <a href="https://discord.com/" target="_blank">Discord</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="tag">✦ VALKYRIE SCRIPT HUB</div>
+    <h1>Beyond The<br><span>Limits.</span></h1>
+    <p>
+        Explore the Valkyrie script collection.<br>
+        One platform. Multiple experiences.
+    </p>
+    <a href="#scripts" class="button">Explore Scripts ↗</a>
+</section>
+
+<section class="scripts" id="scripts">
+    <div class="section-title">
+        <h2>Our Scripts</h2>
+        <p>Choose your preferred experience.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">◈</div>
+            <h3>Universal</h3>
+            <p>Universal script collection with features designed for supported Roblox experiences.</p>
+            <div class="card-bottom">
+                <span class="status">● Available</span>
+                <button class="select" onclick="selectScript('Universal')">Explore ↗</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⬡</div>
+            <h3>Prison Life</h3>
+            <p>Dedicated script experience for Roblox Prison Life.</p>
+            <div class="card-bottom">
+                <span class="status">● Available</span>
+                <button class="select" onclick="selectScript('Prison Life')">Explore ↗</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 <span>Valkyrie</span>. All rights reserved.
+</footer>
+
+<script>
+function selectScript(name) {
+    alert(name + " selected. Script information coming soon.");
+}
+</script>
+
+</body>
+</html>
