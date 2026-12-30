@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,496 +5,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>VALKYRIE — Main Loader</title>
-
+<meta name="claude:search" content="Dark landing page for the VALKYRIE project with red accents, falling snow, an animated hero, a feature grid, a three-step guide and a main loader card with a copy button. Resembles a game script hub or software loader site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-    --red: #ed3038;
-    --background: #080808;
-    --border: rgba(255,255,255,.075);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: var(--background);
-    color: #fff;
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-#snow-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 5;
-    opacity: .65;
-}
-
-.background-glow {
-    position: fixed;
-    width: 650px;
-    height: 650px;
-    top: -350px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(220,25,35,.09);
-    filter: blur(130px);
-    pointer-events: none;
-}
-
-nav {
-    height: 78px;
-    padding: 0 9%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    z-index: 10;
-    background: rgba(8,8,8,.75);
-    backdrop-filter: blur(14px);
-}
-
-.brand {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 23px;
-    letter-spacing: 3px;
-    color: var(--red);
-}
-
-.nav-links {
-    display: flex;
-    gap: 34px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #999;
-    font-size: 13px;
-    transition: .2s;
-}
-
-.nav-links a:hover { color: var(--red); }
-
-main {
-    position: relative;
-    z-index: 2;
-}
-
-.hero {
-    max-width: 1050px;
-    margin: auto;
-    padding: 125px 25px 85px;
-    text-align: center;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 15px;
-    border: 1px solid rgba(237,48,56,.25);
-    background: rgba(237,48,56,.055);
-    border-radius: 30px;
-    color: #e85a60;
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 700;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ed3038;
-    box-shadow: 0 0 12px #ed3038;
-}
-
-h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(55px,10vw,105px);
-    letter-spacing: 8px;
-    line-height: 1.15;
-    margin-top: 30px;
-    font-weight: 700;
-}
-
-h1 span { color: var(--red); }
-
-.hero-description {
-    max-width: 540px;
-    margin: 22px auto 0;
-    color: #858585;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.section {
-    max-width: 850px;
-    padding: 0 25px;
-    margin: 0 auto 100px;
-}
-
-.section-heading {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #777;
-    margin-bottom: 20px;
-}
-
-.loader-card {
-    border: 1px solid rgba(237,48,56,.2);
-    background: linear-gradient(135deg,#121212,#0c0c0c);
-    border-radius: 13px;
-    padding: 35px;
-    position: relative;
-    overflow: hidden;
-}
-
-.loader-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg,transparent,var(--red),transparent);
-}
-
-.loader-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 27px;
-}
-
-.loader-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 23px;
-    font-weight: 600;
-}
-
-.loader-status {
-    color: #e45b61;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-}
-
-.loader-description {
-    color: #888;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-.loader-link {
-    display: block;
-    padding: 17px;
-    border: 1px solid rgba(237,48,56,.23);
-    background: rgba(237,48,56,.055);
-    border-radius: 7px;
-    color: #f06a70;
-    font-family: monospace;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-    transition: .2s;
-}
-
-.loader-link:hover {
-    border-color: var(--red);
-    background: rgba(237,48,56,.11);
-    color: white;
-}
-
-.loader-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 22px;
-    gap: 15px;
-}
-
-.loader-footer span {
-    font-size: 11px;
-    color: #666;
-    letter-spacing: 1px;
-}
-
-.copy-button {
-    padding: 11px 20px;
-    border: 1px solid rgba(237,48,56,.35);
-    background: rgba(237,48,56,.1);
-    color: #ff646a;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.copy-button:hover {
-    background: var(--red);
-    color: white;
-}
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 9%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    z-index: 10;
-}
-
-footer strong {
-    color: var(--red);
-    letter-spacing: 2px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-}
-
-footer span {
-    color: #555;
-    font-size: 11px;
-}
-
-@media(max-width:600px) {
-    nav {
-        padding: 0 22px;
-        height: 68px;
-    }
-
-    .nav-links { gap: 15px; }
-    .nav-links a { font-size: 11px; }
-    .hero { padding-top: 100px; }
-    h1 { letter-spacing: 3px; }
-    .loader-card { padding: 23px; }
-    .loader-title { font-size: 19px; }
-
-    .loader-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    footer { padding: 25px; }
-}
+:root{--red:#ed3038;--red2:#ff6a70;--bg:#080808;--panel:#101010;--line:rgba(255,255,255,.075);--mut:#8a8a8a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+::selection{background:var(--red);color:#fff}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.6}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 55% at 50% 0,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0,#000 20%,transparent 75%);opacity:.55}
+.glow{position:fixed;width:700px;height:700px;top:-380px;left:50%;transform:translateX(-50%);background:rgba(220,25,35,.13);filter:blur(140px);pointer-events:none;z-index:0;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6;transform:translateX(-50%) scale(1.12)}}
+.cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(237,48,56,.09),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+nav{position:sticky;top:0;height:74px;padding:0 9%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);z-index:20;background:rgba(8,8,8,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:4px;color:var(--red);display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:22px;height:22px}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:#9a9a9a;text-decoration:none;font-size:13px;transition:.2s;position:relative}
+.links a:hover{color:#fff}
+.links a.cta{color:#fff;padding:9px 17px;border:1px solid rgba(237,48,56,.4);background:rgba(237,48,56,.1);border-radius:8px;font-weight:600}
+.links a.cta:hover{background:var(--red)}
+main{position:relative;z-index:2}
+.hero{max-width:1050px;margin:auto;padding:130px 25px 90px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(237,48,56,.25);background:rgba(237,48,56,.055);border-radius:30px;color:#ea5c62;font-size:11px;letter-spacing:2px;font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(54px,11vw,118px);letter-spacing:9px;line-height:1.1;margin-top:32px;font-weight:700}
+h1 .y{background:linear-gradient(100deg,#ed3038 20%,#ff8a8f 50%,#ed3038 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.sub{max-width:560px;margin:24px auto 0;color:#8a8a8a;font-size:16px;line-height:1.8}
+.hero-btns{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:10px;font:600 14px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;transition:.25s;border:1px solid transparent}
+.btn.p{background:var(--red);color:#fff;box-shadow:0 8px 30px -8px rgba(237,48,56,.7)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 36px -6px rgba(237,48,56,.9)}
+.btn.g{border-color:var(--line);color:#ccc;background:rgba(255,255,255,.02)}
+.btn.g:hover{border-color:rgba(237,48,56,.5);color:#fff}
+.stats{display:flex;justify-content:center;gap:clamp(24px,6vw,70px);margin-top:70px;flex-wrap:wrap}
+.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px}
+.stat span{font-size:11px;letter-spacing:2px;color:#666}
+.section{max-width:980px;margin:0 auto 120px;padding:0 25px}
+.kicker{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:3px;color:var(--red);margin-bottom:12px}
+.title{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,38px);font-weight:600;margin-bottom:14px}
+.lead{color:var(--mut);font-size:15px;line-height:1.8;max-width:560px;margin-bottom:38px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.fc{padding:28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#131313,#0b0b0b);transition:.3s;position:relative;overflow:hidden}
+.fc::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(237,48,56,.12),transparent 60%);opacity:0;transition:.3s}
+.fc:hover{border-color:rgba(237,48,56,.35);transform:translateY(-4px)}
+.fc:hover::after{opacity:1}
+.ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(237,48,56,.1);border:1px solid rgba(237,48,56,.25);margin-bottom:18px;color:var(--red2)}
+.ic svg{width:20px;height:20px}
+.fc h3{font-size:16px;margin-bottom:8px;font-family:'Space Grotesk',sans-serif}
+.fc p{font-size:13.5px;color:var(--mut);line-height:1.75}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;counter-reset:s}
+.st{padding:26px;border-left:2px solid rgba(237,48,56,.35);background:rgba(255,255,255,.015);border-radius:0 12px 12px 0;counter-increment:s}
+.st::before{content:"0" counter(s);font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--red);letter-spacing:2px;display:block;margin-bottom:10px}
+.st h4{font-size:15px;margin-bottom:6px}
+.st p{font-size:13px;color:var(--mut);line-height:1.7}
+.card{border:1px solid rgba(237,48,56,.22);background:linear-gradient(135deg,#131313,#0b0b0b);border-radius:16px;padding:36px;position:relative;overflow:hidden;box-shadow:0 30px 80px -40px rgba(237,48,56,.35)}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{50%{opacity:.35}}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px;flex-wrap:wrap}
+.ct{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:8px;color:#e85a60;font-size:10px;letter-spacing:1.5px;font-weight:700;padding:6px 12px;border:1px solid rgba(237,48,56,.25);border-radius:20px;background:rgba(237,48,56,.06)}
+.cd{color:#888;font-size:14px;line-height:1.8;margin-bottom:24px}
+.code{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border:1px solid rgba(237,48,56,.25);background:#0a0a0a;border-radius:10px}
+.code code{flex:1;font:400 13px 'JetBrains Mono',monospace;color:#f08a8f;overflow-x:auto;white-space:nowrap;padding:10px 0;scrollbar-width:none}
+.code code::-webkit-scrollbar{display:none}
+.code code i{color:#666;font-style:normal}
+.copy{padding:12px 22px;border:0;background:var(--red);color:#fff;border-radius:8px;font:700 12px 'DM Sans',sans-serif;letter-spacing:.5px;cursor:pointer;transition:.2s;white-space:nowrap}
+.copy:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.copy.ok{background:#22c55e}
+.link-row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:14px;flex-wrap:wrap}
+.link-row a{color:#f06a70;font:12px 'JetBrains Mono',monospace;text-decoration:none;overflow-wrap:anywhere}
+.link-row a:hover{color:#fff}
+.link-row span{font-size:11px;color:#555;letter-spacing:1px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);margin-bottom:10px;transition:.2s}
+.faq details[open]{border-color:rgba(237,48,56,.3)}
+.faq summary{padding:18px 22px;cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:20px;transition:.2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 22px 20px;color:var(--mut);font-size:13.5px;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:30px 9%;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10;gap:14px;flex-wrap:wrap}
+footer strong{color:var(--red);letter-spacing:3px;font:700 13px 'Space Grotesk',sans-serif}
+footer span{color:#555;font-size:11px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:640px){nav{padding:0 20px}.links{gap:16px}.links a:not(.cta){display:none}.hero{padding-top:95px}h1{letter-spacing:3px}.card{padding:22px}.code{flex-direction:column;align-items:stretch;padding:12px}.copy{width:100%}footer{padding:26px 22px}}
 </style>
 </head>
-
 <body>
-
-<canvas id="snow-canvas"></canvas>
-<div class="background-glow"></div>
+<canvas id="snow"></canvas>
+<div class="grid-bg"></div>
+<div class="glow"></div>
+<div class="cursor-glow" id="cg"></div>
 
 <nav>
-    <div class="brand">VALKYRIE</div>
-
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#loader">Main Loader</a>
-    </div>
+  <a class="brand" href="#home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5Z"/><path d="m8 12 4 4 4-4"/></svg>
+    VALKYRIE
+  </a>
+  <div class="links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">FAQ</a>
+    <a class="cta" href="#loader">Main Loader</a>
+  </div>
 </nav>
 
 <main>
-
 <section class="hero" id="home">
+  <div class="eyebrow rv"><span class="dot"></span>VALKYRIE PROJECT</div>
+  <h1 class="rv">VALK<span class="y">YRIE</span></h1>
+  <p class="sub rv">A centralized place for the VALKYRIE project. One loader, every supported experience, always up to date.</p>
+  <div class="hero-btns rv">
+    <a class="btn p" href="#loader">Get the loader
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+    <a class="btn g" href="#how">How it works</a>
+  </div>
+  <div class="stats rv">
+    <div class="stat"><b>1</b><span>MAIN LOADER</span></div>
+    <div class="stat"><b>Multi</b><span>GAME SUPPORT</span></div>
+    <div class="stat"><b>Live</b><span>UPDATES</span></div>
+  </div>
+</section>
 
-    <div class="eyebrow">
-        <span class="status-dot"></span>
-        VALKYRIE PROJECT
-    </div>
+<section class="section" id="features">
+  <div class="kicker rv">FEATURES</div>
+  <div class="title rv">Built to just work</div>
+  <p class="lead rv">Everything is delivered through a single entry point so you never have to hunt for the right file.</p>
+  <div class="feat">
+    <div class="fc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div><h3>One loader</h3><p>A single link is the entry point for the whole VALKYRIE script collection.</p></div>
+    <div class="fc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Supported experiences</h3><p>Pick up the right script for the experience you are in without managing separate files.</p></div>
+    <div class="fc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Always current</h3><p>The loader is served from one place, so updates reach you the next time you run it.</p></div>
+  </div>
+</section>
 
-    <h1>VALK<span>YRIE</span></h1>
-
-    <p class="hero-description">
-        A centralized place for the VALKYRIE project.
-        Explore project information and access the main resource.
-    </p>
-
+<section class="section" id="how">
+  <div class="kicker rv">HOW IT WORKS</div>
+  <div class="title rv">Three steps, thirty seconds</div>
+  <p class="lead rv">No setup, no downloads. Copy, run, done.</p>
+  <div class="steps">
+    <div class="st rv"><h4>Copy the loader</h4><p>Hit the copy button in the Main Loader card below.</p></div>
+    <div class="st rv"><h4>Run it</h4><p>Paste it into your executor and execute.</p></div>
+    <div class="st rv"><h4>Open the menu</h4><p>Follow the in-script prompts and pick what you need.</p></div>
+  </div>
 </section>
 
 <section class="section" id="loader">
-
-    <div class="section-heading">PROJECT RESOURCE</div>
-
-    <div class="loader-card">
-
-        <div class="loader-top">
-            <div class="loader-title">VALKYRIE Main Loader</div>
-            <div class="loader-status">● MAIN LOADER</div>
-        </div>
-
-        <p class="loader-description">
-            The main entry point for the VALKYRIE script collection.
-            One loader resource for the supported experiences.
-        </p>
-
-        <a
-            class="loader-link"
-            href="https://baconguard.com/raw/valkyrie"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            https://baconguard.com/raw/valkyrie
-        </a>
-
-        <div class="loader-footer">
-            <span>VALKYRIE PROJECT</span>
-
-            <button class="copy-button" id="copyButton">
-                COPY SCRIPT
-            </button>
-        </div>
-
+  <div class="kicker rv">PROJECT RESOURCE</div>
+  <div class="card rv" id="tilt">
+    <div class="top">
+      <div class="ct">VALKYRIE Main Loader</div>
+      <div class="badge"><span class="dot"></span>MAIN LOADER</div>
     </div>
-
+    <p class="cd">The main entry point for the VALKYRIE script collection. One loader resource for the supported experiences.</p>
+    <div class="code">
+      <code id="snippet"><i>loadstring(game:HttpGet(</i>"https://baconguard.com/raw/valkyrie"<i>))()</i></code>
+      <button class="copy" id="copyButton">COPY SCRIPT</button>
+    </div>
+    <div class="link-row">
+      <a href="https://baconguard.com/raw/valkyrie" target="_blank" rel="noopener noreferrer">https://baconguard.com/raw/valkyrie</a>
+      <span>VALKYRIE PROJECT</span>
+    </div>
+  </div>
 </section>
 
+<section class="section faq" id="faq">
+  <div class="kicker rv">FAQ</div>
+  <div class="title rv">Quick answers</div>
+  <details class="rv"><summary>What does the copy button copy?</summary><p>It copies the loader line shown in the card, which fetches the script from the raw link.</p></details>
+  <details class="rv"><summary>Do I need to update anything manually?</summary><p>No. The loader is served from one link, so running it again always pulls the latest version.</p></details>
+  <details class="rv"><summary>The copy button says COPY FAILED.</summary><p>Your browser blocked clipboard access. Select the text in the card and copy it by hand, or open the raw link directly.</p></details>
+</section>
 </main>
 
 <footer>
-    <strong>VALKYRIE</strong>
-    <span>VALKYRIE PROJECT</span>
+  <strong>VALKYRIE</strong>
+  <span>VALKYRIE PROJECT</span>
 </footer>
 
 <script>
-const copyButton = document.getElementById("copyButton");
-
-copyButton.addEventListener("click", async () => {
-    const link = "https://baconguard.com/raw/valkyrie";
-
-    try {
-        await navigator.clipboard.writeText(link);
-        copyButton.textContent = "COPIED!";
-
-        setTimeout(() => {
-            copyButton.textContent = "COPY SCRIPT";
-        }, 1600);
-
-    } catch {
-        copyButton.textContent = "COPY FAILED";
-
-        setTimeout(() => {
-            copyButton.textContent = "COPY SCRIPT";
-        }, 1600);
-    }
+const LOADER="loadstring(game:HttpGet(\"https://baconguard.com/raw/valkyrie\"))()";
+const btn=document.getElementById("copyButton");
+function flash(t,ok){btn.textContent=t;btn.classList.toggle("ok",ok);setTimeout(()=>{btn.textContent="COPY SCRIPT";btn.classList.remove("ok")},1600)}
+btn.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(LOADER);flash("COPIED!",true)}
+  catch{
+    try{const r=document.createRange();r.selectNodeContents(document.getElementById("snippet"));const s=getSelection();s.removeAllRanges();s.addRange(r);flash("PRESS CTRL+C",false)}
+    catch{flash("COPY FAILED",false)}
+  }
 });
 
-/* VALKYRIE — Smooth snowfall */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
 
-(() => {
-    const canvas = document.getElementById("snow-canvas");
-    const ctx = canvas.getContext("2d");
+const cg=document.getElementById("cg");
+addEventListener("pointermove",e=>{cg.style.left=e.clientX+"px";cg.style.top=e.clientY+"px"},{passive:true});
+document.querySelectorAll(".fc").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
 
-    let width, height;
-    let flakes = [];
-    let lastTime = 0;
-    let windTime = 0;
+const tilt=document.getElementById("tilt");
+if(matchMedia("(hover:hover)").matches){
+  tilt.addEventListener("pointermove",e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transition="transform .1s";tilt.style.transform=`perspective(1000px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`});
+  tilt.addEventListener("pointerleave",()=>{tilt.style.transition="transform .6s";tilt.style.transform=""});
+}
 
-    const COUNT = window.innerWidth < 650 ? 24 : 42;
-    const DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-    function random(min, max) {
-        return Math.random() * (max - min) + min;
+(()=>{
+  const c=document.getElementById("snow"),x=c.getContext("2d");
+  let w,h,f=[],last=0,wt=0;
+  const N=innerWidth<650?26:48,D=Math.min(devicePixelRatio||1,2);
+  const R=(a,b)=>Math.random()*(b-a)+a;
+  function make(){f=[];for(let i=0;i<N;i++)f.push({x:R(0,w),y:R(0,h),r:R(.8,2.2),s:R(.2,.5),d:R(-.1,.1),o:R(.2,.5),p:R(0,6.28),sw:R(.08,.2)})}
+  function rs(){w=innerWidth;h=innerHeight;c.width=w*D;c.height=h*D;x.setTransform(D,0,0,D,0,0);make()}
+  function tick(t){
+    const dl=Math.min((t-last)/16.67||1,2);last=t;wt+=.001*dl;
+    x.clearRect(0,0,w,h);
+    const wind=Math.sin(wt)*.12;
+    for(const a of f){
+      a.p+=.004*dl;
+      a.x+=(wind+Math.sin(a.p)*a.sw+a.d)*dl;
+      a.y+=a.s*dl;
+      if(a.y>h+5){a.y=-5;a.x=R(0,w)}
+      if(a.x>w+5)a.x=-5;
+      if(a.x<-5)a.x=w+5;
+      x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fillStyle=`rgba(235,240,255,${a.o})`;x.fill();
     }
-
-    function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-
-        canvas.width = width * DPR;
-        canvas.height = height * DPR;
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-        createSnow();
-    }
-
-    function createSnow() {
-        flakes = [];
-
-        for (let i = 0; i < COUNT; i++) {
-            flakes.push({
-                x: random(0, width),
-                y: random(0, height),
-                radius: random(0.8, 2),
-                speed: random(0.2, 0.48),
-                drift: random(-0.1, 0.1),
-                opacity: random(0.2, 0.48),
-                phase: random(0, Math.PI * 2),
-                sway: random(0.08, 0.2)
-            });
-        }
-    }
-
-    function animate(time) {
-        const delta = Math.min((time - lastTime) / 16.67 || 1, 2);
-        lastTime = time;
-
-        windTime += 0.001 * delta;
-
-        ctx.clearRect(0, 0, width, height);
-
-        const wind = Math.sin(windTime) * 0.12;
-
-        for (const flake of flakes) {
-            flake.phase += 0.004 * delta;
-
-            flake.x += (
-                wind +
-                Math.sin(flake.phase) * flake.sway +
-                flake.drift
-            ) * delta;
-
-            flake.y += flake.speed * delta;
-
-            if (flake.y > height + 5) {
-                flake.y = -5;
-                flake.x = random(0, width);
-            }
-
-            if (flake.x > width + 5) flake.x = -5;
-            if (flake.x < -5) flake.x = width + 5;
-
-            ctx.beginPath();
-            ctx.arc(
-                flake.x,
-                flake.y,
-                flake.radius,
-                0,
-                Math.PI * 2
-            );
-
-            ctx.fillStyle = `rgba(235,240,255,${flake.opacity})`;
-            ctx.fill();
-        }
-
-        requestAnimationFrame(animate);
-    }
-
-    window.addEventListener("resize", resize, { passive: true });
-
-    resize();
-    requestAnimationFrame(animate);
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize",rs,{passive:true});
+  rs();requestAnimationFrame(tick);
 })();
 </script>
-
 </body>
 </html>
